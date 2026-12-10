@@ -16,10 +16,7 @@ if str(_SCRIPTS) not in sys.path:
 from write_rss import (  # noqa: E402
     APEX,
     AUTHOR,
-    FEED_STAMP,
     HEAD_LINKS,
-    SOURCE_FEED_DAY,
-    SOURCE_PUBLISHED,
     build_items,
     channel_description,
     patch_ai,
@@ -40,13 +37,38 @@ from write_rss import (  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 DC_NS = "{http://purl.org/dc/elements/1.1/}"
-RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
-# JSON-LD datePublished on the page. Every other entry uses FEED_STAMP.
-PUBLISHED = {
-    "/aziel": "2026-09-12T00:00:00Z",
+RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$")
+# Hard-coded literals. A change to the generator's stamp must fail here.
+# datePublished rows are the page's JSON-LD calendar date at midnight UTC.
+# sitemap-first rows are the author time of the first commit whose
+# sitemap.xml <loc> contains that URL (local `git log --follow`).
+EXPECTED_UPDATED = {
+    "/": "2026-09-12T09:42:51+00:00",
+    "/case": "2026-09-13T02:57:20+00:00",
+    "/inquiries": "2026-09-13T02:57:20+00:00",
     "/official-narrative": "2026-09-12T00:00:00Z",
+    "/volumes": "2026-09-13T02:57:20+00:00",
+    "/reader?volume=1&page=1": "2026-10-02T05:14:05-07:00",
+    "/reader?volume=2&page=1": "2026-10-02T05:14:05-07:00",
+    "/reader?volume=3&page=1": "2026-10-02T05:14:05-07:00",
+    "/reader?volume=4&page=1": "2026-10-02T05:14:05-07:00",
+    "/reader?volume=5&page=1": "2026-10-02T05:14:05-07:00",
     "/foia": "2026-07-28T00:00:00Z",
+    "/press": "2026-09-13T02:57:20+00:00",
     "/rubye": "2026-07-01T00:00:00Z",
+    "/archives": "2026-09-13T02:57:20+00:00",
+    "/reader": "2026-09-13T01:11:08+00:00",
+    "/aziel": "2026-09-12T00:00:00Z",
+    "/who": "2026-09-13T11:37:35+00:00",
+    "/doors": "2026-10-02T05:14:05-07:00",
+    "/copyrights": "2026-09-13T02:57:20+00:00",
+    "/receipts": "2026-09-14T00:19:37+00:00",
+}
+DATE_PUBLISHED_PAGES = {
+    "aziel.html": "2026-09-12",
+    "official-narrative.html": "2026-09-12",
+    "foia.html": "2026-07-28",
+    "rubye.html": "2026-07-01",
 }
 # A visible feed link is an anchor in the page body. Head autodiscovery is
 # a <link>, not an <a>, and stays above </head>.
@@ -72,10 +94,18 @@ def local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
-def expected_updated(path: str) -> tuple[str, str]:
-    if path in PUBLISHED:
-        return PUBLISHED[path], SOURCE_PUBLISHED
-    return FEED_STAMP, SOURCE_FEED_DAY
+def require_updated(path: str, stamp: str) -> None:
+    expect = EXPECTED_UPDATED[path]
+    assert stamp == expect, (path, stamp, expect)
+    assert RFC3339.fullmatch(stamp), stamp
+
+
+def reject_mutant(path: str, stamp: str) -> None:
+    try:
+        require_updated(path, stamp)
+    except AssertionError:
+        return
+    raise SystemExit(f"mutant accepted for {path}: {stamp}")
 
 
 def main() -> None:
@@ -139,13 +169,10 @@ def main() -> None:
         assert node.findtext(f"{ATOM_NS}title") == item.title
         assert node.findtext(f"{ATOM_NS}id") == item.link
         assert node.findtext(f"{ATOM_NS}summary") == item.description
-        expect, source = expected_updated(item.path)
-        assert item.updated == expect, item.path
-        assert item.updated_source == source, item.path
         updated = node.findall(f"{ATOM_NS}updated")
         assert len(updated) == 1, item.path
-        assert updated[0].text == expect, item.path
-        assert RFC3339.fullmatch(updated[0].text or ""), item.path
+        require_updated(item.path, updated[0].text or "")
+        assert item.updated == updated[0].text
         assert node.find(f"{ATOM_NS}published") is None
         author = node.find(f"{ATOM_NS}author")
         assert author is not None
@@ -162,17 +189,24 @@ def main() -> None:
             assert enclosed[0].attrib["href"] == item.enclosure.href
             assert enclosed[0].attrib["length"] == str(item.enclosure.length)
 
-    stamps = [item.updated for item in items]
+    stamps = [EXPECTED_UPDATED[item.path] for item in items]
     feed_updated = feed.findall(f"{ATOM_NS}updated")
     assert len(feed_updated) == 1
-    assert feed_updated[0].text == max(stamps)
+    assert feed_updated[0].text == max(stamps, key=lambda stamp: datetime.fromisoformat(stamp))
     assert atom.count("<updated>") == len(items) + 1
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    today = datetime.now(timezone.utc).date().isoformat()
-    for stamp in stamps:
-        assert stamp != now
-        assert not stamp.startswith(today)
-        assert stamp in set(PUBLISHED.values()) | {FEED_STAMP}
+    assert {item.path for item in items} == set(EXPECTED_UPDATED)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for item in items:
+        assert item.updated != now
+        reject_mutant(item.path, now)
+        reject_mutant(item.path, "")
+        reject_mutant(item.path, "2026-11-20T00:00:00Z")
+    header = Path(__file__).read_text(encoding="utf-8").split("ROOT = ", 1)[0]
+    assert "FEED_STAMP" not in header and "FEED_DAY" not in header
+    assert "rss_sitemap_first" not in header and "SITEMAP_FIRST" not in header
+    for name, day in DATE_PUBLISHED_PAGES.items():
+        page = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        assert f'"datePublished": "{day}"' in page, name
     first_atom = render_atom(items, description)
     second_atom = render_atom(build_items(ROOT / "docs"), description)
     assert first_atom == second_atom == atom

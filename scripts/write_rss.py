@@ -15,10 +15,12 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+from rss_sitemap_first import SITEMAP_FIRST
 
 ROOT = Path(__file__).resolve().parents[1]
 TREES = [ROOT / "docs", ROOT / "dist"]
@@ -26,15 +28,9 @@ APEX = "https://hedidntjump.com"
 PERSON = "https://www.azieleliab.com/#aziel"
 CHANNEL_TITLE = "He Didn't Jump"
 AUTHOR = "Aziel Eliab"
-# Date each page was first listed in the feed. Used when the page has no
-# JSON-LD datePublished. Git last-change is not used: CI checks out with
-# actions/checkout@v4's default depth of 1, so that timestamp is missing
-# there and would disagree with a full local clone.
-FEED_DAY = "2026-11-20"
-FEED_STAMP = f"{FEED_DAY}T00:00:00Z"
 DATE_PUBLISHED_RE = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 SOURCE_PUBLISHED = "datePublished"
-SOURCE_FEED_DAY = "FEED_DAY"
+SOURCE_SITEMAP = "sitemap-first"
 
 # Reading order of the newspaper, not a claim of new historical events.
 PAGES: list[tuple[str, str]] = [
@@ -87,6 +83,9 @@ REDIRECTS = """# RSS and Atom. Aliases 301 to the files that return 200.
 /atom /atom.xml 301
 """
 
+# lastmod on the feed files themselves. This is the discovery-file stamp
+# already used for llms.txt, ai.txt, and /doors (commit 0a0d887). It is
+# not an entry <updated> and not the day a page was first added to the sitemap.
 SITEMAP_ENTRIES = """  <url>
     <loc>https://hedidntjump.com/rss.xml</loc>
     <lastmod>2026-11-20</lastmod>
@@ -153,9 +152,12 @@ def xml_attr(value: str) -> str:
     return escape(value, {'"': "&quot;"})
 
 
-def rfc822(day: str) -> str:
-    year, month, dom = (int(part) for part in day.split("-"))
-    return format_datetime(datetime(year, month, dom, tzinfo=timezone.utc))
+def rfc822_stamp(stamp: str) -> str:
+    return format_datetime(datetime.fromisoformat(stamp))
+
+
+def latest_updated(items: list[Item]) -> str:
+    return max(items, key=lambda item: datetime.fromisoformat(item.updated)).updated
 
 
 def atom_time(day: str) -> str:
@@ -171,17 +173,24 @@ def date_published(page: str) -> str | None:
     return found[0]
 
 
-def entry_updated(page: str) -> tuple[str, str]:
+def entry_updated(page: str, path: str) -> tuple[str, str]:
     """RFC 3339 stamp and the rule that produced it.
 
-    A JSON-LD datePublished is a calendar date. Atom requires a date-time,
-    so the clock is midnight UTC on that published day. Pages without one
-    use FEED_STAMP. Git history is not consulted.
+    JSON-LD datePublished wins. It is a calendar date, and Atom requires a
+    date-time, so the clock is midnight UTC on that published day.
+
+    Otherwise the stamp is the author time of the first commit that added
+    this URL to sitemap.xml. That row lives in rss_sitemap_first.py because
+    CI's checkout is depth 1. It is not 2026-11-20 (the discovery-file
+    lastmod from 0a0d887) and not the day the feed file was added.
     """
     published = date_published(page)
     if published:
         return atom_time(published), SOURCE_PUBLISHED
-    return FEED_STAMP, SOURCE_FEED_DAY
+    row = SITEMAP_FIRST.get(path)
+    if row is None:
+        raise SystemExit(f"{path} has no datePublished and no sitemap-first row")
+    return row["updated"], SOURCE_SITEMAP
 
 
 def plain(fragment: str) -> str:
@@ -222,13 +231,14 @@ def volume_items(tree: Path) -> list[Item]:
     found = VOLUME_CARD.findall(page)
     if [number for number, _roman, _title, _purpose in found] != ["1", "2", "3", "4", "5"]:
         raise SystemExit(f"volume cards drifted: {found!r}")
-    updated, source = entry_updated(page)
     items: list[Item] = []
     for number, roman, title, purpose in found:
+        path = f"/reader?volume={number}&page=1"
+        updated, source = entry_updated(page, path)
         items.append(
             Item(
                 title=f"Volume {roman} — {plain(title)}",
-                path=f"/reader?volume={number}&page=1",
+                path=path,
                 description=plain(purpose),
                 updated=updated,
                 updated_source=source,
@@ -244,7 +254,7 @@ def build_items(tree: Path) -> list[Item]:
     items: list[Item] = []
     for name, path in PAGES:
         page = (tree / name).read_text(encoding="utf-8")
-        updated, source = entry_updated(page)
+        updated, source = entry_updated(page, path)
         enc = None
         if path == "/archives":
             enc = enclosure_for(
@@ -280,7 +290,7 @@ def render_rss(items: list[Item], description: str) -> str:
         f'    <atom:link href="{APEX}/rss.xml" rel="self" type="application/rss+xml"/>',
         f"    <description>{xml_text(description)}</description>",
         "    <language>en-us</language>",
-        f"    <lastBuildDate>{rfc822(FEED_DAY)}</lastBuildDate>",
+        f"    <lastBuildDate>{rfc822_stamp(latest_updated(items))}</lastBuildDate>",
         "    <generator>scripts/write_rss.py</generator>",
         f"    <copyright>{AUTHOR}</copyright>",
         f"    <dc:creator>{AUTHOR}</dc:creator>",
@@ -325,7 +335,7 @@ def render_atom(items: list[Item], description: str) -> str:
         f'  <link href="{APEX}/atom.xml" rel="self" type="application/atom+xml"/>',
         f'  <link href="{APEX}/rss.xml" rel="alternate" type="application/rss+xml"/>',
         f"  <id>{APEX}/atom.xml</id>",
-        f"  <updated>{max(item.updated for item in items)}</updated>",
+        f"  <updated>{latest_updated(items)}</updated>",
         "  <author>",
         f"    <name>{AUTHOR}</name>",
         f"    <uri>{PERSON}</uri>",
@@ -531,7 +541,7 @@ def write_trees() -> None:
 
 def main() -> None:
     write_trees()
-    print("rss refresh OK", FEED_DAY)
+    print("rss refresh OK", latest_updated(build_items(ROOT / "docs")))
 
 
 if __name__ == "__main__":
