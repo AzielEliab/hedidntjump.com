@@ -26,8 +26,15 @@ APEX = "https://hedidntjump.com"
 PERSON = "https://www.azieleliab.com/#aziel"
 CHANNEL_TITLE = "He Didn't Jump"
 AUTHOR = "Aziel Eliab"
-# Feed-file discovery stamp. Item dates are not generated.
+# Date each page was first listed in the feed. Used when the page has no
+# JSON-LD datePublished. Git last-change is not used: CI checks out with
+# actions/checkout@v4's default depth of 1, so that timestamp is missing
+# there and would disagree with a full local clone.
 FEED_DAY = "2026-11-20"
+FEED_STAMP = f"{FEED_DAY}T00:00:00Z"
+DATE_PUBLISHED_RE = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
+SOURCE_PUBLISHED = "datePublished"
+SOURCE_FEED_DAY = "FEED_DAY"
 
 # Reading order of the newspaper, not a claim of new historical events.
 PAGES: list[tuple[str, str]] = [
@@ -129,6 +136,8 @@ class Item:
     title: str
     path: str
     description: str
+    updated: str
+    updated_source: str
     enclosure: Enclosure | None = None
 
     @property
@@ -151,6 +160,28 @@ def rfc822(day: str) -> str:
 
 def atom_time(day: str) -> str:
     return f"{day}T00:00:00Z"
+
+
+def date_published(page: str) -> str | None:
+    found = DATE_PUBLISHED_RE.findall(page)
+    if not found:
+        return None
+    if len(set(found)) != 1:
+        raise SystemExit(f"conflicting datePublished values: {found}")
+    return found[0]
+
+
+def entry_updated(page: str) -> tuple[str, str]:
+    """RFC 3339 stamp and the rule that produced it.
+
+    A JSON-LD datePublished is a calendar date. Atom requires a date-time,
+    so the clock is midnight UTC on that published day. Pages without one
+    use FEED_STAMP. Git history is not consulted.
+    """
+    published = date_published(page)
+    if published:
+        return atom_time(published), SOURCE_PUBLISHED
+    return FEED_STAMP, SOURCE_FEED_DAY
 
 
 def plain(fragment: str) -> str:
@@ -191,6 +222,7 @@ def volume_items(tree: Path) -> list[Item]:
     found = VOLUME_CARD.findall(page)
     if [number for number, _roman, _title, _purpose in found] != ["1", "2", "3", "4", "5"]:
         raise SystemExit(f"volume cards drifted: {found!r}")
+    updated, source = entry_updated(page)
     items: list[Item] = []
     for number, roman, title, purpose in found:
         items.append(
@@ -198,6 +230,8 @@ def volume_items(tree: Path) -> list[Item]:
                 title=f"Volume {roman} — {plain(title)}",
                 path=f"/reader?volume={number}&page=1",
                 description=plain(purpose),
+                updated=updated,
+                updated_source=source,
                 enclosure=enclosure_for(
                     tree, f"/volumes/volume-{number}.pdf", "application/pdf"
                 ),
@@ -210,6 +244,7 @@ def build_items(tree: Path) -> list[Item]:
     items: list[Item] = []
     for name, path in PAGES:
         page = (tree / name).read_text(encoding="utf-8")
+        updated, source = entry_updated(page)
         enc = None
         if path == "/archives":
             enc = enclosure_for(
@@ -220,6 +255,8 @@ def build_items(tree: Path) -> list[Item]:
                 title=extract_title(page),
                 path=path,
                 description=extract_description(page),
+                updated=updated,
+                updated_source=source,
                 enclosure=enc,
             )
         )
@@ -288,7 +325,7 @@ def render_atom(items: list[Item], description: str) -> str:
         f'  <link href="{APEX}/atom.xml" rel="self" type="application/atom+xml"/>',
         f'  <link href="{APEX}/rss.xml" rel="alternate" type="application/rss+xml"/>',
         f"  <id>{APEX}/atom.xml</id>",
-        f"  <updated>{atom_time(FEED_DAY)}</updated>",
+        f"  <updated>{max(item.updated for item in items)}</updated>",
         "  <author>",
         f"    <name>{AUTHOR}</name>",
         f"    <uri>{PERSON}</uri>",
@@ -303,6 +340,7 @@ def render_atom(items: list[Item], description: str) -> str:
                 f"    <title>{xml_text(item.title)}</title>",
                 f'    <link href="{xml_attr(item.link)}" rel="alternate" type="text/html"/>',
                 f"    <id>{xml_text(item.link)}</id>",
+                f"    <updated>{item.updated}</updated>",
                 f"    <author><name>{AUTHOR}</name></author>",
                 f'    <summary type="text">{xml_text(item.description)}</summary>',
             ]

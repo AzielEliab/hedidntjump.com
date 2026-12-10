@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
 
 _SCRIPTS = Path(__file__).resolve().parent
@@ -14,7 +16,10 @@ if str(_SCRIPTS) not in sys.path:
 from write_rss import (  # noqa: E402
     APEX,
     AUTHOR,
+    FEED_STAMP,
     HEAD_LINKS,
+    SOURCE_FEED_DAY,
+    SOURCE_PUBLISHED,
     build_items,
     channel_description,
     patch_ai,
@@ -35,6 +40,14 @@ from write_rss import (  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 DC_NS = "{http://purl.org/dc/elements/1.1/}"
+RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+# JSON-LD datePublished on the page. Every other entry uses FEED_STAMP.
+PUBLISHED = {
+    "/aziel": "2026-09-12T00:00:00Z",
+    "/official-narrative": "2026-09-12T00:00:00Z",
+    "/foia": "2026-07-28T00:00:00Z",
+    "/rubye": "2026-07-01T00:00:00Z",
+}
 # A visible feed link is an anchor in the page body. Head autodiscovery is
 # a <link>, not an <a>, and stays above </head>.
 VISIBLE_FEED = re.compile(
@@ -57,6 +70,12 @@ PATCHES = {
 
 def local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
+
+
+def expected_updated(path: str) -> tuple[str, str]:
+    if path in PUBLISHED:
+        return PUBLISHED[path], SOURCE_PUBLISHED
+    return FEED_STAMP, SOURCE_FEED_DAY
 
 
 def main() -> None:
@@ -120,7 +139,13 @@ def main() -> None:
         assert node.findtext(f"{ATOM_NS}title") == item.title
         assert node.findtext(f"{ATOM_NS}id") == item.link
         assert node.findtext(f"{ATOM_NS}summary") == item.description
-        assert node.find(f"{ATOM_NS}updated") is None
+        expect, source = expected_updated(item.path)
+        assert item.updated == expect, item.path
+        assert item.updated_source == source, item.path
+        updated = node.findall(f"{ATOM_NS}updated")
+        assert len(updated) == 1, item.path
+        assert updated[0].text == expect, item.path
+        assert RFC3339.fullmatch(updated[0].text or ""), item.path
         assert node.find(f"{ATOM_NS}published") is None
         author = node.find(f"{ATOM_NS}author")
         assert author is not None
@@ -137,6 +162,31 @@ def main() -> None:
             assert enclosed[0].attrib["href"] == item.enclosure.href
             assert enclosed[0].attrib["length"] == str(item.enclosure.length)
 
+    stamps = [item.updated for item in items]
+    feed_updated = feed.findall(f"{ATOM_NS}updated")
+    assert len(feed_updated) == 1
+    assert feed_updated[0].text == max(stamps)
+    assert atom.count("<updated>") == len(items) + 1
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    today = datetime.now(timezone.utc).date().isoformat()
+    for stamp in stamps:
+        assert stamp != now
+        assert not stamp.startswith(today)
+        assert stamp in set(PUBLISHED.values()) | {FEED_STAMP}
+    first_atom = render_atom(items, description)
+    second_atom = render_atom(build_items(ROOT / "docs"), description)
+    assert first_atom == second_atom == atom
+    writer = [sys.executable, str(ROOT / "scripts" / "write_rss.py")]
+    subprocess.check_call(writer, cwd=ROOT)
+    once_rss = (ROOT / "docs" / "rss.xml").read_bytes()
+    once_atom = (ROOT / "docs" / "atom.xml").read_bytes()
+    subprocess.check_call(writer, cwd=ROOT)
+    assert (ROOT / "docs" / "rss.xml").read_bytes() == once_rss
+    assert (ROOT / "docs" / "atom.xml").read_bytes() == once_atom
+    assert (ROOT / "dist" / "rss.xml").read_bytes() == once_rss
+    assert (ROOT / "dist" / "atom.xml").read_bytes() == once_atom
+    workflow = (ROOT / ".github" / "workflows" / "verify.yml").read_text(encoding="utf-8")
+    assert "fetch-depth:" not in workflow
     assert "<pubDate>" not in rss
     assert rss.count(f"<dc:creator>{AUTHOR}</dc:creator>") == len(items) + 1
     assert atom.count(f"<name>{AUTHOR}</name>") == len(items) + 1
