@@ -1,7 +1,7 @@
 # Cloudflare Pages header rules (ignored by GitHub Pages).
 /*
   Content-Signal: search=yes, ai-input=yes, ai-train=yes
-  Link: </llms.txt>; rel="describedby"; type="text/plain", </cite.json>; rel="cite-as"; type="application/json", </sitemap.xml>; rel="index", </graph.jsonld>; rel="describedby"; type="application/ld+json", </rss.xml>; rel="alternate"; type="application/rss+xml", </atom.xml>; rel="alternate"; type="application/atom+xml"
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </cite.json>; rel="cite-as"; type="application/json", </sitemap.xml>; rel="index", </graph.jsonld>; rel="describedby"; type="application/ld+json", </rss.xml>; rel="alternate"; type="application/rss+xml", </atom.xml>; rel="alternate"; type="application/atom+xml", </feed.json>; rel="alternate"; type="application/feed+json", </index.md>; rel="alternate"; type="text/markdown"
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
@@ -257,4 +257,23 @@ https://:version.hedidntjump.pages.dev/*
 
 /atom.xml
   Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+/feed.json
+  Content-Type: application/feed+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/cite.bib
+  Content-Type: application/x-bibtex; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/cite.csl.json
+  Content-Type: application/vnd.citationstyles.csl+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/.well-known/tdmrep.json
+  Content-Type: application/tdmrep+json
   Cache-Control: public, max-age=3600

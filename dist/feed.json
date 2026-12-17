@@ -1,0 +1,324 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "He Didn't Jump",
+  "home_page_url": "https://hedidntjump.com/",
+  "feed_url": "https://hedidntjump.com/feed.json",
+  "description": "Investigative / whistleblower newspaper archive on Marion A. Zioncheck, U.S. Representative and Seattle congressman. Official reports said suicide at the Arctic Building on 7 August 1936. This archive re-examines that account through newspapers and five volumes.",
+  "language": "en-us",
+  "authors": [
+    {
+      "name": "Aziel Eliab",
+      "url": "https://www.azieleliab.com/#aziel"
+    }
+  ],
+  "icon": "https://hedidntjump.com/assets/logo.jpg",
+  "favicon": "https://hedidntjump.com/favicon.svg",
+  "items": [
+    {
+      "id": "https://hedidntjump.com/",
+      "url": "https://hedidntjump.com/",
+      "title": "Marion A. Zioncheck — Seattle Congressman (1933–1936) Archive | He Didn't Jump",
+      "content_text": "Investigative / whistleblower newspaper archive on Marion A. Zioncheck, U.S. Representative and Seattle congressman. Official reports said suicide at the Arctic Building on 7 August 1936. This archive re-examines that account through newspapers and five volumes.",
+      "date_modified": "2026-09-12T09:42:51+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/case",
+      "url": "https://hedidntjump.com/case",
+      "title": "The Case — Marion A. Zioncheck, Seattle congressman | He Didn't Jump",
+      "content_text": "Case edition: Marion A. Zioncheck's August 7, 1936 death was reported as suicide from a fifth-floor Seattle office. This archive challenges that account and indexes 23 inquiries.",
+      "date_modified": "2026-09-13T02:57:20+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/inquiries",
+      "url": "https://hedidntjump.com/inquiries",
+      "title": "Inquiries of the Record — He Didn't Jump",
+      "content_text": "Twenty-three inquiries of the Marion Zioncheck whistleblower / investigative archive, ordered 1–23. An Aziel Eliab Project newspaper edition.",
+      "date_modified": "2026-09-13T02:57:20+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/official-narrative",
+      "url": "https://hedidntjump.com/official-narrative",
+      "title": "The Narrative — Official Account — He Didn't Jump",
+      "content_text": "The official narrative of Marion Zioncheck’s 1936 death as the contemporary public account told it — with archive clippings side by side.",
+      "date_modified": "2026-09-12T00:00:00Z",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "date_published": "2026-09-12T00:00:00Z"
+    },
+    {
+      "id": "https://hedidntjump.com/volumes",
+      "url": "https://hedidntjump.com/volumes",
+      "title": "Five Research Volumes — He Didn't Jump",
+      "content_text": "Five Marion Zioncheck research volumes: primary documents, 1936 news and family battles, personal photographs, the physics case, and human and institutional evidence. Facsimile reader or original PDFs.",
+      "date_modified": "2026-09-13T02:57:20+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/reader?volume=1&page=1",
+      "url": "https://hedidntjump.com/reader?volume=1&page=1",
+      "title": "Volume I — Primary Documents & Forensic Analysis",
+      "content_text": "This first book gathers the primary documents and forensic plates of the collection — clippings, photographs, and document images against which the later volumes are checked. It preserves the material examined in the investigation; it does not close the case.",
+      "date_modified": "2026-10-02T05:14:05-07:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://hedidntjump.com/volumes/volume-1.pdf",
+          "mime_type": "application/pdf",
+          "size_in_bytes": 7144530
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/reader?volume=2&page=1",
+      "url": "https://hedidntjump.com/reader?volume=2&page=1",
+      "title": "Volume II — News Coverage & Family Battles",
+      "content_text": "Contemporary newspaper columns record how the death was told to the public in 1936, and how the family later fought over the will and the estate. The plates keep those headlines and the disputes that followed.",
+      "date_modified": "2026-10-02T05:14:05-07:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://hedidntjump.com/volumes/volume-2.pdf",
+          "mime_type": "application/pdf",
+          "size_in_bytes": 6823388
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/reader?volume=3&page=1",
+      "url": "https://hedidntjump.com/reader?volume=3&page=1",
+      "title": "Volume III — Personal Photographs & Research Materials",
+      "content_text": "Personal photographs, funeral-related material, and research notes widen the record beyond the day of the death. The plates here are the private and documentary remainder of the collection.",
+      "date_modified": "2026-10-02T05:14:05-07:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://hedidntjump.com/volumes/volume-3.pdf",
+          "mime_type": "application/pdf",
+          "size_in_bytes": 6392747
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/reader?volume=4&page=1",
+      "url": "https://hedidntjump.com/reader?volume=4&page=1",
+      "title": "Volume IV — The Physics Case",
+      "content_text": "This volume tests the reported office sequence — window clearance, timing, and witness proximity — against the plates. It is the collection’s argument from space and time, not a courtroom finding.",
+      "date_modified": "2026-10-02T05:14:05-07:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://hedidntjump.com/volumes/volume-4.pdf",
+          "mime_type": "application/pdf",
+          "size_in_bytes": 22747
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/reader?volume=5&page=1",
+      "url": "https://hedidntjump.com/reader?volume=5&page=1",
+      "title": "Volume V — The Human & Institutional Evidence",
+      "content_text": "The closing book examines witness accounts, institutional conflict, and the human evidence surrounding the death. It sets those names and proposed motives beside the earlier volumes.",
+      "date_modified": "2026-10-02T05:14:05-07:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://hedidntjump.com/volumes/volume-5.pdf",
+          "mime_type": "application/pdf",
+          "size_in_bytes": 21158
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/foia",
+      "url": "https://hedidntjump.com/foia",
+      "title": "This Is Not Freedom of Information — He Didn't Jump",
+      "content_text": "FOIA newspaper by Aziel Eliab: William Nadeau in the Zioncheck volumes; Aziel’s FOIA Binary Acknowledgement of 28 July 2026; a supplied, redacted FBI no-records letter; a gated, hash-chained public ledger of Zioncheck FOIA denials.",
+      "date_modified": "2026-07-28T00:00:00Z",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "date_published": "2026-07-28T00:00:00Z"
+    },
+    {
+      "id": "https://hedidntjump.com/press",
+      "url": "https://hedidntjump.com/press",
+      "title": "Press · Investigative Sources — He Didn't Jump",
+      "content_text": "Public tip and newsroom emails for investigative outlets — ask them to look at the Marion Zioncheck archive on hedidntjump.com.",
+      "date_modified": "2026-09-13T02:57:20+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/rubye",
+      "url": "https://hedidntjump.com/rubye",
+      "title": "The Rubye Paper — He Didn't Jump",
+      "content_text": "Aziel Eliab project paper: Rubye Nix Zioncheck in the car, Volume II estate clippings, and later legal actions against Nadeau as printed in Volume V. Captioned to the reader.",
+      "date_modified": "2026-07-01T00:00:00Z",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "date_published": "2026-07-01T00:00:00Z"
+    },
+    {
+      "id": "https://hedidntjump.com/archives",
+      "url": "https://hedidntjump.com/archives",
+      "title": "Archives — He Didn't Jump",
+      "content_text": "Research volumes and archive downloads — Marion Zioncheck collection on hedidntjump.com.",
+      "date_modified": "2026-09-13T02:57:20+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://hedidntjump.com/volumes/hedidntjump-all-volumes.zip",
+          "mime_type": "application/zip",
+          "size_in_bytes": 19405560
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/reader",
+      "url": "https://hedidntjump.com/reader",
+      "title": "Volume Reader — He Didn't Jump",
+      "content_text": "Aziel Eliab’s Marion Zioncheck archive reader: five facsimile volumes. Original PDFs remain available without JavaScript.",
+      "date_modified": "2026-09-13T01:11:08+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/aziel",
+      "url": "https://hedidntjump.com/aziel",
+      "title": "About Aziel — He Didn't Jump",
+      "content_text": "Who is Aziel Eliab? Living author of He Didn’t Jump, the Marion Zioncheck archive. Researcher, digital rights activist, software developer, author, philosopher.",
+      "date_modified": "2026-09-12T00:00:00Z",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ],
+      "date_published": "2026-09-12T00:00:00Z"
+    },
+    {
+      "id": "https://hedidntjump.com/who",
+      "url": "https://hedidntjump.com/who",
+      "title": "Who is Aziel Eliab",
+      "content_text": "Aziel Eliab is a living researcher, digital rights activist, software developer, author, and philosopher. Not the two Levitical musicians Aziel and Eliab named together in 1 Chronicles 15:20.",
+      "date_modified": "2026-09-13T11:37:35+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/doors",
+      "url": "https://hedidntjump.com/doors",
+      "title": "Doors — He Didn't Jump",
+      "content_text": "Ten live public Aziel Eliab sites and runtimes, listed from the Marion Zioncheck archive. Includes Furnace Isn't Free, Whitestone, both runtimes, and mesh-only MirageGrid.",
+      "date_modified": "2026-10-02T05:14:05-07:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/copyrights",
+      "url": "https://hedidntjump.com/copyrights",
+      "title": "Copyrights & Historical Research Notice — He Didn't Jump",
+      "content_text": "Copyrights and historical-research notice for Aziel Eliab’s Marion Zioncheck archive: fair use under 17 U.S.C. § 107, source terms, and a preference for correction over erasure. Not legal advice.",
+      "date_modified": "2026-09-13T02:57:20+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    },
+    {
+      "id": "https://hedidntjump.com/receipts",
+      "url": "https://hedidntjump.com/receipts",
+      "title": "Receipts — Ingest as receipt — He Didn't Jump",
+      "content_text": "CRAWLER/AI INGEST-AS-RECEIPT, RE-EXPAND-FROM-ARCHIVE, CROSS-NETWORK-SURVIVAL-1.0, NO-LIE / NO-REWRITE. First-screen SHA-256 of bytes. Survival = bytes↔hash. Author Aziel Eliab only.",
+      "date_modified": "2026-09-14T00:19:37+00:00",
+      "authors": [
+        {
+          "name": "Aziel Eliab",
+          "url": "https://www.azieleliab.com/#aziel"
+        }
+      ]
+    }
+  ]
+}

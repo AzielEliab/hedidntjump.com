@@ -1,0 +1,144 @@
+[
+  {
+    "id": "eliab2026hedidntjump",
+    "type": "report",
+    "title": "He Didn't Jump",
+    "author": [
+      {
+        "family": "Eliab",
+        "given": "Aziel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://www.hedidntjump.com/",
+    "publisher": "Aziel Eliab",
+    "language": "en",
+    "note": "Eliab, Aziel. (2026). He Didn't Jump [Historical archive]. https://www.hedidntjump.com/ Author @id https://www.azieleliab.com/#aziel. Rights: https://hedidntjump.com/copyrights."
+  },
+  {
+    "id": "eliab2026volume1",
+    "type": "report",
+    "title": "Primary Documents & Forensic Analysis",
+    "collection-title": "He Didn't Jump",
+    "volume": "I",
+    "author": [
+      {
+        "family": "Eliab",
+        "given": "Aziel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://hedidntjump.com/volumes#volume-1",
+    "publisher": "Aziel Eliab",
+    "language": "en",
+    "note": "This first book gathers the primary documents and forensic plates of the collection — clippings, photographs, and document images against which the later volumes are checked. It preserves the material examined in the investigation; it does not close the case. https://hedidntjump.com/volumes#volume-1 AZDOC: AZDOC-18DBE35A32DD PDF: https://hedidntjump.com/volumes/volume-1.pdf Author @id https://www.azieleliab.com/#aziel. Rights: https://hedidntjump.com/copyrights."
+  },
+  {
+    "id": "eliab2026volume2",
+    "type": "report",
+    "title": "News Coverage & Family Battles",
+    "collection-title": "He Didn't Jump",
+    "volume": "II",
+    "author": [
+      {
+        "family": "Eliab",
+        "given": "Aziel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://hedidntjump.com/volumes#volume-2",
+    "publisher": "Aziel Eliab",
+    "language": "en",
+    "note": "Contemporary newspaper columns record how the death was told to the public in 1936, and how the family later fought over the will and the estate. The plates keep those headlines and the disputes that followed. https://hedidntjump.com/volumes#volume-2 AZDOC: AZDOC-A0223FC27A15 PDF: https://hedidntjump.com/volumes/volume-2.pdf Author @id https://www.azieleliab.com/#aziel. Rights: https://hedidntjump.com/copyrights."
+  },
+  {
+    "id": "eliab2026volume3",
+    "type": "report",
+    "title": "Personal Photographs & Research Materials",
+    "collection-title": "He Didn't Jump",
+    "volume": "III",
+    "author": [
+      {
+        "family": "Eliab",
+        "given": "Aziel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://hedidntjump.com/volumes#volume-3",
+    "publisher": "Aziel Eliab",
+    "language": "en",
+    "note": "Personal photographs, funeral-related material, and research notes widen the record beyond the day of the death. The plates here are the private and documentary remainder of the collection. https://hedidntjump.com/volumes#volume-3 AZDOC: AZDOC-9673443C40F7 PDF: https://hedidntjump.com/volumes/volume-3.pdf Author @id https://www.azieleliab.com/#aziel. Rights: https://hedidntjump.com/copyrights."
+  },
+  {
+    "id": "eliab2026volume4",
+    "type": "report",
+    "title": "The Physics Case",
+    "collection-title": "He Didn't Jump",
+    "volume": "IV",
+    "author": [
+      {
+        "family": "Eliab",
+        "given": "Aziel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://hedidntjump.com/volumes#volume-4",
+    "publisher": "Aziel Eliab",
+    "language": "en",
+    "note": "This volume tests the reported office sequence — window clearance, timing, and witness proximity — against the plates. It is the collection’s argument from space and time, not a courtroom finding. https://hedidntjump.com/volumes#volume-4 PDF: https://hedidntjump.com/volumes/volume-4.pdf Author @id https://www.azieleliab.com/#aziel. Rights: https://hedidntjump.com/copyrights."
+  },
+  {
+    "id": "eliab2026volume5",
+    "type": "report",
+    "title": "The Human & Institutional Evidence",
+    "collection-title": "He Didn't Jump",
+    "volume": "V",
+    "author": [
+      {
+        "family": "Eliab",
+        "given": "Aziel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://hedidntjump.com/volumes#volume-5",
+    "publisher": "Aziel Eliab",
+    "language": "en",
+    "note": "The closing book examines witness accounts, institutional conflict, and the human evidence surrounding the death. It sets those names and proposed motives beside the earlier volumes. https://hedidntjump.com/volumes#volume-5 PDF: https://hedidntjump.com/volumes/volume-5.pdf Author @id https://www.azieleliab.com/#aziel. Rights: https://hedidntjump.com/copyrights."
+  }
+]

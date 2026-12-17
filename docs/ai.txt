@@ -181,6 +181,11 @@ Discovery on this host:
 - https://www.hedidntjump.com/sitemap.xml
 - https://hedidntjump.com/rss.xml — RSS 2.0 of the published papers and Volumes I–V
 - https://hedidntjump.com/atom.xml — Atom of the same items
+- https://hedidntjump.com/feed.json — JSON Feed 1.1 of the same published papers and Volumes I-V
+- https://hedidntjump.com/cite.bib — BibTeX citation export from cite.json
+- https://hedidntjump.com/cite.csl.json — CSL-JSON citation export from cite.json
+- https://hedidntjump.com/index.md — Markdown representation of /llms.txt
+- https://hedidntjump.com/.well-known/tdmrep.json — TDM Reservation Protocol record; tdm-reservation 0 for /
 - https://www.hedidntjump.com/robots.txt
 - https://hedidntjump.com/receipts
 - https://hedidntjump.com/ingest-as-receipt.json

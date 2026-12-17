@@ -691,6 +691,57 @@
           }
         }
       }
+    },
+    "/feed.json": {
+      "get": {
+        "summary": "JSON Feed 1.1 of the same published papers and Volumes I-V as /rss.xml and /atom.xml",
+        "responses": {
+          "200": {
+            "description": "application/feed+json"
+          }
+        }
+      }
+    },
+    "/cite.bib": {
+      "get": {
+        "summary": "BibTeX citation export generated from cite.json",
+        "responses": {
+          "200": {
+            "description": "application/x-bibtex"
+          }
+        }
+      }
+    },
+    "/cite.csl.json": {
+      "get": {
+        "summary": "CSL-JSON citation export generated from cite.json",
+        "responses": {
+          "200": {
+            "description": "application/vnd.citationstyles.csl+json"
+          }
+        }
+      }
+    },
+    "/index.md": {
+      "get": {
+        "summary": "Markdown representation generated from /llms.txt",
+        "responses": {
+          "200": {
+            "description": "text/markdown"
+          }
+        }
+      }
+    },
+    "/.well-known/tdmrep.json": {
+      "get": {
+        "summary": "TDM Reservation Protocol record. tdm-reservation 0 for /",
+        "responses": {
+          "200": {
+            "description": "application/tdmrep+json"
+          }
+        }
+      }
     }
+
   }
 }
