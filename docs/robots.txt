@@ -30,6 +30,11 @@ Allow: /cite.json
 Allow: /llms.txt
 Allow: /rss.xml
 Allow: /atom.xml
+Allow: /feed.json
+Allow: /cite.bib
+Allow: /cite.csl.json
+Allow: /index.md
+Allow: /.well-known/tdmrep.json
 Allow: /llms-full.txt
 Allow: /ai.txt
 Allow: /who-is
@@ -163,6 +168,30 @@ Allow: /
 
 # Machine/admin endpoints (/api/, /functions/) are Disallow on User-agent: * only.
 # Do not Disallow GPTBot/Claude/Perplexity/Google-Extended for budget.
+
+User-agent: SemanticScholarBot
+Allow: /
+
+User-agent: OpenAlex
+Allow: /
+
+User-agent: FeedFetcher-Google
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+
+User-agent: UptimeRobot
+Allow: /
 
 Sitemap: https://www.hedidntjump.com/sitemap.xml
 Sitemap: https://hedidntjump.com/sitemap-index.xml

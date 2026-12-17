@@ -112,7 +112,7 @@ def main() -> None:
         ):
             assert f"<loc>{APEX}{loc}</loc>" in sitemap, loc
         dates = set(re.findall(r"<lastmod>([^<]+)</lastmod>", sitemap))
-        assert dates <= {"2026-10-01", "2026-10-30", "2026-11-20"}, dates
+        assert dates <= {"2026-10-01", "2026-10-30", "2026-11-20", "2026-12-17"}, dates
         assert "2026-10-01" in dates and "2026-10-30" in dates and "2026-11-20" in dates
         assert f"<loc>{APEX}/volumes/hedidntjump-all-volumes.zip</loc>" in sitemap
         for n in range(1, 6):

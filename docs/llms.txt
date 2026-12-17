@@ -59,6 +59,11 @@ Person @id: https://www.azieleliab.com/#aziel
 - [https://hedidntjump.com/llms.txt](https://hedidntjump.com/llms.txt)
 - [https://hedidntjump.com/rss.xml](https://hedidntjump.com/rss.xml) — RSS 2.0 of the published papers and Volumes I–V
 - [https://hedidntjump.com/atom.xml](https://hedidntjump.com/atom.xml) — Atom of the same items
+- [https://hedidntjump.com/feed.json](https://hedidntjump.com/feed.json) — JSON Feed 1.1 of the same published papers and Volumes I-V
+- [https://hedidntjump.com/cite.bib](https://hedidntjump.com/cite.bib) — BibTeX citation export from cite.json
+- [https://hedidntjump.com/cite.csl.json](https://hedidntjump.com/cite.csl.json) — CSL-JSON citation export from cite.json
+- [https://hedidntjump.com/index.md](https://hedidntjump.com/index.md) — Markdown representation of this file
+- [https://hedidntjump.com/.well-known/tdmrep.json](https://hedidntjump.com/.well-known/tdmrep.json) — TDM Reservation Protocol record; tdm-reservation 0 for /
 - [https://hedidntjump.com/llms-full.txt](https://hedidntjump.com/llms-full.txt) — whole-project LLM review: inquiries 1–23 (full text), Volumes I–V (purpose + facsimile URLs + published outline), and every public tab
 - [https://hedidntjump.com/copyrights](https://hedidntjump.com/copyrights) — copyrights / historical-research notice
 - [https://hedidntjump.com/aziel](https://hedidntjump.com/aziel) — About Aziel (one body)

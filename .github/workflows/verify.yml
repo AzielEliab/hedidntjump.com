@@ -41,5 +41,7 @@ jobs:
           node-version: "20"
       - name: RSS and Atom feeds
         run: python3 scripts/verify_rss.py
+      - name: Knowledge access
+        run: python3 scripts/verify_knowledge_access.py
       - name: www canonical Node tests
         run: node --test functions/_lib/www-canonical.test.mjs
